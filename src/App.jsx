@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import ArrivalCard from './components/ArrivalCard.jsx';
+import ProgressBar from './components/ProgressBar.jsx';
 import SantaMap from './components/SantaMap.jsx';
 import TownSearch from './components/TownSearch.jsx';
 import TimeControls from './components/TimeControls.jsx';
@@ -24,13 +25,13 @@ export default function App() {
     <main>
       <h1>Tracker Świętego Mikołaja {year}</h1>
       <TimeControls clock={clock} flight={flight} />
+      <ProgressBar state={state} time={clock.time} flight={flight} stops={route.length - 2} />
       <TownSearch onSelect={selectTown} />
       <ArrivalCard town={town} year={year} time={clock.time} position={state.position} />
       <label>
         <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Śledź sanie
       </label>
       <SantaMap route={route} state={state} time={clock.time} town={town} follow={follow} onUserMove={() => setFollow(false)} />
-      <p>Następny przystanek: {state.next?.name ?? 'dom'}</p>
     </main>
   );
 }
