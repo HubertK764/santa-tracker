@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import SantaMap from './components/SantaMap.jsx';
+import TownSearch from './components/TownSearch.jsx';
 import TimeControls from './components/TimeControls.jsx';
-import { ROUTE_CITIES } from './data/cities.js';
+import { POLISH_CITIES, ROUTE_CITIES } from './data/cities.js';
 import { useSantaClock } from './hooks/useSantaClock.js';
 import { buildRoute, flightState, flightWindow, flightYear } from './lib/schedule.js';
 
@@ -9,18 +10,24 @@ export default function App() {
   const clock = useSantaClock();
   const year = flightYear(clock.now);
   const flight = useMemo(() => flightWindow(year), [year]);
-  const route = useMemo(() => buildRoute(ROUTE_CITIES, year), [year]);
+  const [town, setTown] = useState(POLISH_CITIES[0]);
+  const route = useMemo(() => buildRoute(ROUTE_CITIES, year, town), [year, town]);
   const state = flightState(route, clock.time);
   const [follow, setFollow] = useState(false);
+  const selectTown = (next) => {
+    setFollow(false);
+    setTown(next);
+  };
 
   return (
     <main>
       <h1>Tracker Świętego Mikołaja {year}</h1>
       <TimeControls clock={clock} flight={flight} />
+      <TownSearch onSelect={selectTown} />
       <label>
         <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Śledź sanie
       </label>
-      <SantaMap route={route} state={state} time={clock.time} follow={follow} onUserMove={() => setFollow(false)} />
+      <SantaMap route={route} state={state} time={clock.time} town={town} follow={follow} onUserMove={() => setFollow(false)} />
       <p>Następny przystanek: {state.next?.name ?? 'dom'}</p>
     </main>
   );
