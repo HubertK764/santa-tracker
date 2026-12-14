@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ArrivalCard from './components/ArrivalCard.jsx';
 import SantaMap from './components/SantaMap.jsx';
 import TownSearch from './components/TownSearch.jsx';
 import TimeControls from './components/TimeControls.jsx';
@@ -24,6 +25,7 @@ export default function App() {
       <h1>Tracker Świętego Mikołaja {year}</h1>
       <TimeControls clock={clock} flight={flight} />
       <TownSearch onSelect={selectTown} />
+      <ArrivalCard town={town} year={year} time={clock.time} position={state.position} />
       <label>
         <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Śledź sanie
       </label>
