@@ -23,15 +23,26 @@ export default function App() {
 
   return (
     <main>
-      <h1>Tracker Świętego Mikołaja {year}</h1>
-      <TimeControls clock={clock} flight={flight} />
+      <header>
+        <h1>🎄 Tracker Świętego Mikołaja {year}</h1>
+        <TimeControls
+          clock={{ ...clock, startDemo: (window) => { setFollow(true); clock.startDemo(window); } }}
+          flight={flight}
+        />
+      </header>
       <ProgressBar state={state} time={clock.time} flight={flight} stops={route.length - 2} />
-      <TownSearch onSelect={selectTown} />
-      <ArrivalCard town={town} year={year} time={clock.time} position={state.position} />
-      <label>
-        <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Śledź sanie
-      </label>
-      <SantaMap route={route} state={state} time={clock.time} town={town} follow={follow} onUserMove={() => setFollow(false)} />
+      <div className="layout">
+        <div className="map-wrap">
+          <SantaMap route={route} state={state} time={clock.time} town={town} follow={follow} onUserMove={() => setFollow(false)} />
+          <label className="follow">
+            <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Śledź sanie
+          </label>
+        </div>
+        <aside>
+          <TownSearch onSelect={selectTown} />
+          <ArrivalCard town={town} year={year} time={clock.time} position={state.position} />
+        </aside>
+      </div>
     </main>
   );
 }
